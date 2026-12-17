@@ -1,0 +1,1640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakshay Jobs | Find Your Next Opportunity</title>
+
+<style>
+/* Main website background */
+:root {
+  --navy:#101b36;
+  --blue:#2563eb;
+  --cyan:#06b6d4;
+  --ink:#172033;
+  --muted:#64748b;
+  --bg:#f4f7fb;
+  --white:#fff;
+  --line:#e2e8f0;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+.topbar {
+  background:var(--navy);
+  color:#dbeafe;
+  padding:9px 7%;
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+header {
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 18px #0f172a0c;
+}
+
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-size:24px;
+  font-weight:800;
+  color:var(--navy);
+}
+
+.logo span {
+  color:var(--blue);
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+  color:#475569;
+  font-weight:600;
+  font-size:14px;
+}
+
+nav a:hover {
+  color:var(--blue);
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:var(--blue);
+  color:white;
+}
+
+.btn-primary:hover {
+  background:#1d4ed8;
+  transform:translateY(-1px);
+}
+
+.btn-light {
+  background:#eff6ff;
+  color:var(--blue);
+}
+
+.hero {
+  background:linear-gradient(
+    115deg,
+    #101b36 0%,
+    #183c78 60%,
+    #0e7490 100%
+  );
+  color:#fff;
+  padding:76px 24px 82px;
+}
+
+.hero-inner {
+  max-width:1120px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:42px;
+  align-items:center;
+}
+
+.eyebrow {
+  color:#a5f3fc;
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.12;
+  margin:14px 0 18px;
+}
+
+.hero p {
+  color:#dbeafe;
+  max-width:620px;
+  font-size:17px;
+}
+
+.searchbox {
+  background:#fff;
+  padding:12px;
+  border-radius:15px;
+  display:grid;
+  grid-template-columns:1.2fr 1fr auto;
+  gap:8px;
+  margin-top:30px;
+  box-shadow:0 15px 40px #02061745;
+}
+
+.searchbox input,
+.searchbox select {
+  width:100%;
+  border:0;
+  outline:0;
+  padding:12px;
+  color:var(--ink);
+  background:#fff;
+  min-width:0;
+}
+
+.searchbox .field {
+  display:flex;
+  align-items:center;
+  padding:0 8px;
+  border-right:1px solid var(--line);
+}
+
+.hero-note {
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+  padding:24px;
+  border-radius:18px;
+}
+
+.hero-note strong {
+  font-size:38px;
+  display:block;
+  color:#a5f3fc;
+}
+
+.hero-note p {
+  font-size:14px;
+  margin-top:5px;
+}
+
+.hero-note .statrow {
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #ffffff30;
+  padding-top:17px;
+  margin-top:18px;
+}
+
+.container {
+  max-width:1120px;
+  margin:auto;
+  padding:55px 24px;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:24px;
+}
+
+.section-head h2 {
+  font-size:30px;
+}
+
+.section-head p {
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.filters input,
+.filters select {
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+  color:var(--ink);
+}
+
+.jobs {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.job-card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--blue);
+  border-radius:15px;
+  padding:21px;
+  transition:.2s;
+}
+
+.job-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px #0f172a0c;
+}
+
+.job-top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:start;
+}
+
+.company-icon {
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:#eff6ff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.job-title {
+  font-size:18px;
+  font-weight:800;
+  margin-top:2px;
+}
+
+.company {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.tagrow {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.tag {
+  font-size:12px;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#f1f5f9;
+  color:#475569;
+  font-weight:700;
+}
+
+.salary {
+  color:#0f766e;
+  font-weight:800;
+  font-size:14px;
+}
+
+.job-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-top:1px solid #f1f5f9;
+  padding-top:14px;
+  margin-top:15px;
+}
+
+.empty {
+  grid-column:1/-1;
+  background:#fff;
+  border:1px dashed #cbd5e1;
+  border-radius:14px;
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.category {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.category:hover {
+  border-color:var(--blue);
+  background:#eff6ff;
+}
+
+.category b {
+  display:block;
+  margin:7px 0 2px;
+}
+
+.category small {
+  color:var(--muted);
+}
+
+.about {
+  background:#eaf1ff;
+}
+
+.about-inner {
+  max-width:1120px;
+  margin:auto;
+  padding:45px 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about h2 {
+  font-size:29px;
+  margin-bottom:12px;
+}
+
+.about p {
+  color:#475569;
+}
+
+.about-box {
+  background:#fff;
+  border-radius:15px;
+  padding:23px;
+  border:1px solid #dbeafe;
+}
+
+footer {
+  background:#101b36;
+  color:#cbd5e1;
+  padding:28px 24px;
+  text-align:center;
+  font-size:13px;
+}
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#0f172acc;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:50;
+}
+
+.modal-backdrop.show {
+  display:flex;
+}
+
+.modal {
+  background:#fff;
+  border-radius:16px;
+  width:min(520px,100%);
+  padding:25px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.modal-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.close {
+  border:0;
+  background:#f1f5f9;
+  border-radius:8px;
+  width:34px;
+  height:34px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.formgrid {
+  display:grid;
+  gap:12px;
+}
+
+.formgrid label {
+  font-size:13px;
+  font-weight:700;
+  color:#334155;
+}
+
+.formgrid input,
+.formgrid select,
+.formgrid textarea {
+  display:block;
+  width:100%;
+  margin-top:5px;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+
+.formgrid textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+.notice {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#0f766e;
+  color:white;
+  padding:12px 18px;
+  border-radius:10px;
+  display:none;
+  z-index:80;
+}
+
+.toast.show {
+  display:block;
+}
+
+@media(max-width:760px) {
+  .hero-inner,
+  .about-inner {
+    grid-template-columns:1fr;
+  }
+
+  .searchbox {
+    grid-template-columns:1fr;
+  }
+
+  .searchbox .field {
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav {
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav {
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .jobs {
+    grid-template-columns:1fr;
+  }
+
+  .category-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .section-head {
+    align-items:start;
+    flex-direction:column;
+  }
+}
+/* DAY MODE */
+body {
+    background: #f4f7fb;
+    color: #172033;
+    transition: 0.3s;
+}
+
+.job-card,
+.category,
+.about-box {
+    background: white;
+    color: #172033;
+}
+
+/* NIGHT MODE */
+body.dark-mode {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode header {
+    background: #111827;
+}
+
+body.dark-mode .logo {
+    color: white;
+}
+
+body.dark-mode nav {
+    color: #e2e8f0;
+}
+
+body.dark-mode .container {
+    color: #f8fafc;
+}
+
+body.dark-mode .section-head p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .job-card,
+body.dark-mode .category,
+body.dark-mode .about-box {
+    background: #1e293b;
+    color: white;
+    border-color: #334155;
+}
+
+body.dark-mode .company,
+body.dark-mode .job-card p,
+body.dark-mode .category small {
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .filters input,
+body.dark-mode .filters select {
+    background: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .about {
+    background: #172554;
+}
+
+body.dark-mode .about p {
+    color: #dbeafe;
+}
+
+body.dark-mode .modal {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark-mode .formgrid input,
+body.dark-mode .formgrid select,
+body.dark-mode .formgrid textarea {
+    background: #0f172a;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .notice {
+    color: #cbd5e1;
+}
+
+body.dark-mode .empty {
+    background: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode footer {
+    background: #020617;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  padding:60px 24px;
+  text-align:center;
+  background:linear-gradient(135deg,#eef5ff,#eafaff);
+}
+
+.contact-section-inner {
+  max-width:1120px;
+  margin:0 auto;
+}
+
+.contact-section h2 {
+  color:var(--navy);
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.contact-subtitle {
+  color:var(--muted);
+  margin-bottom:32px;
+}
+
+.contact-container {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.contact-card {
+  background:rgba(255,255,255,.88);
+  border:1px solid #dbeafe;
+  border-radius:15px;
+  padding:25px 18px;
+  box-shadow:0 8px 24px #0f172a0c;
+  transition:transform .2s, box-shadow .2s;
+  overflow-wrap:anywhere;
+}
+
+.contact-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px #0f172a18;
+}
+
+.contact-icon {
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.contact-card h3 {
+  color:var(--blue);
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.contact-card p,
+.contact-card a {
+  color:#475569;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.contact-card a:hover {
+  color:#0891b2;
+  text-decoration:underline;
+}
+
+.contact-message {
+  margin-top:32px;
+  color:var(--navy);
+}
+
+.contact-message h3 {
+  margin-bottom:6px;
+  font-size:21px;
+}
+
+.contact-message p {
+  color:var(--muted);
+}
+
+body.dark-mode .contact-section {
+  background:linear-gradient(135deg,#172554,#0f2b45);
+}
+
+body.dark-mode .contact-section h2,
+body.dark-mode .contact-message {
+  color:#f8fafc;
+}
+
+body.dark-mode .contact-subtitle,
+body.dark-mode .contact-message p {
+  color:#cbd5e1;
+}
+
+body.dark-mode .contact-card {
+  background:#1e293b;
+  border-color:#334155;
+}
+
+body.dark-mode .contact-card h3 {
+  color:#67e8f9;
+}
+
+body.dark-mode .contact-card p,
+body.dark-mode .contact-card a {
+  color:#e2e8f0;
+}
+
+@media(max-width:900px) {
+  .contact-container {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:520px) {
+  .contact-section {
+    padding:45px 18px;
+  }
+
+  .contact-section h2 {
+    font-size:27px;
+  }
+
+  .contact-container {
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <span>Welcome to Lakshay Jobs</span>
+  <span>Find opportunities. Build your future.</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#">Lakshay<span>Jobs.</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#jobs">Find Jobs</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="openPostModal()">
+        + Post a Job
+      </button>
+      <button class="btn btn-light" id="themeToggle" onclick="toggleTheme()">
+        🌙 Night Mode
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+
+    <div>
+      <div class="eyebrow">Your career starts here</div>
+
+      <h1>
+        Find a job that<br>
+        moves you <span style="color:#67e8f9">forward.</span>
+      </h1>
+
+      <p>
+        Explore opportunities from growing companies,
+        discover roles that match your skills,
+        and take the next step in your career.
+      </p>
+
+      <div class="searchbox">
+
+        <div class="field">
+          ⌕
+          <input id="heroKeyword" placeholder="Job title or keyword">
+        </div>
+
+        <div class="field">
+          ⌖
+          <select id="heroLocation">
+            <option value="">All locations</option>
+            <option>Remote</option>
+            <option>Delhi</option>
+            <option>Gurugram</option>
+            <option>Chandigarh</option>
+            <option>Mumbai</option>
+            <option>Bengaluru</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" onclick="searchFromHero()">
+          Search Jobs
+        </button>
+
+      </div>
+    </div>
+
+    <aside class="hero-note">
+      <div class="eyebrow">A better way to find work</div>
+      <strong>Explore</strong>
+
+      <p>
+        Browse sample job listings, filter by role or location,
+        and try the application demo.
+      </p>
+
+      <div class="statrow">
+        <div><b>Simple</b><p>Easy job search</p></div>
+        <div><b>Smart</b><p>Useful filters</p></div>
+        <div><b>Fast</b><p>Quick demo apply</p></div>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<section class="container" id="jobs">
+
+  <div class="section-head">
+    <div>
+      <h2>Latest Job Openings</h2>
+      <p>Explore roles that could be your next opportunity.</p>
+    </div>
+
+    <button class="btn btn-light" onclick="resetFilters()">
+      Reset filters
+    </button>
+  </div>
+
+  <div class="filters">
+
+    <input
+      id="filterKeyword"
+      placeholder="Search job or company..."
+      oninput="renderJobs()"
+    >
+
+    <select id="filterLocation" onchange="renderJobs()">
+      <option value="">All locations</option>
+      <option>Remote</option>
+      <option>Delhi</option>
+      <option>Gurugram</option>
+      <option>Chandigarh</option>
+      <option>Mumbai</option>
+      <option>Bengaluru</option>
+    </select>
+
+    <select id="filterType" onchange="renderJobs()">
+      <option value="">All job types</option>
+      <option>Full-time</option>
+      <option>Part-time</option>
+      <option>Internship</option>
+      <option>Contract</option>
+    </select>
+
+    <select id="filterCategory" onchange="renderJobs()">
+      <option value="">All categories</option>
+      <option>Development</option>
+      <option>Design</option>
+      <option>Marketing</option>
+      <option>Data</option>
+      <option>Office</option>
+    </select>
+
+  </div>
+
+  <div class="jobs" id="jobList"></div>
+
+</section>
+
+<section class="container" id="categories">
+
+  <div class="section-head">
+    <div>
+      <h2>Popular Categories</h2>
+      <p>Choose an area that matches your interests.</p>
+    </div>
+  </div>
+
+  <div class="category-grid">
+
+    <button class="category" onclick="selectCategory('Development')">
+      💻
+      <b>Development</b>
+      <small>Web & software roles</small>
+    </button>
+
+    <button class="category" onclick="selectCategory('Design')">
+      🎨
+      <b>Design</b>
+      <small>Creative opportunities</small>
+    </button>
+
+    <button class="category" onclick="selectCategory('Marketing')">
+      📣
+      <b>Marketing</b>
+      <small>Brand & digital roles</small>
+    </button>
+
+    <button class="category" onclick="selectCategory('Data')">
+      📊
+      <b>Data</b>
+      <small>Analysis and reporting</small>
+    </button>
+
+    <button class="category" onclick="selectCategory('Office')">
+      🗂️
+      <b>Office</b>
+      <small>Admin and support roles</small>
+    </button>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+
+  <div class="about-inner">
+
+    <div>
+      <div class="eyebrow" style="color:#2563eb">
+        About this demo
+      </div>
+
+      <h2>Opportunities for every next step.</h2>
+
+      <p>
+        Lakshay Jobs is a front-end job portal demo built
+        with HTML, CSS and JavaScript. Search and filters
+        work in the browser, applications show a demo
+        confirmation, and new job posts are saved in this browser.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>About Lakshay Kumar</h3>
+
+      <p>
+        My name is Lakshay Kumar. I am a student of HIIT
+        and pursuing B.Sc. 3rd Year. I am learning Web
+        Development and have knowledge of HTML, CSS,
+        JavaScript, MS Excel, MS Word and PowerPoint.
+        My goal is to become a skilled web developer
+        and create useful digital projects.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT US SECTION -->
+<section class="contact-section" id="contact">
+  <div class="contact-section-inner">
+    <h2>Contact Us</h2>
+    <p class="contact-subtitle">
+      Have questions or need help? Get in touch with Lakshay Jobs.
+    </p>
+
+    <div class="contact-container">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h3>Company Address</h3>
+        <p>Your Company Address</p>
+        <p>Delhi, India</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Phone Number</h3>
+        <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h3>Email Address</h3>
+        <p>
+          <a href="mailto:contact@lakshayjobs.com">
+            contact@lakshayjobs.com
+          </a>
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <h3>Website</h3>
+        <p><a href="#home">Lakshay Jobs</a></p>
+      </div>
+    </div>
+
+    <div class="contact-message">
+      <h3>We're Here to Help!</h3>
+      <p>Your career journey matters to us. Contact us for support and assistance.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Lakshay Jobs | A student web development project by Lakshay Kumar
+</footer>
+
+<!-- APPLY FORM -->
+
+<div class="modal-backdrop" id="applyModal"
+     onclick="backdropClose(event,'applyModal')">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h2>Apply for this job</h2>
+      <button class="close" onclick="closeModal('applyModal')">×</button>
+    </div>
+
+    <form class="formgrid" id="applyForm">
+
+      <input type="hidden" id="applyJob">
+
+      <label>
+        Full name
+        <input required id="applicantName" placeholder="Your name">
+      </label>
+
+      <label>
+        Email address
+        <input required type="email" id="applicantEmail"
+               placeholder="you@example.com">
+      </label>
+
+      <label>
+        Short message
+        <textarea id="applicantMessage"
+          placeholder="Tell the employer why you're interested"></textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit">
+        Submit demo application
+      </button>
+
+    </form>
+
+    <p class="notice">
+      Demo only: this form does not send your information to a real employer.
+    </p>
+
+  </div>
+</div>
+
+<!-- POST JOB FORM -->
+
+<div class="modal-backdrop" id="postModal"
+     onclick="backdropClose(event,'postModal')">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h2>Post a Job</h2>
+      <button class="close" onclick="closeModal('postModal')">×</button>
+    </div>
+
+    <form class="formgrid" id="postForm">
+
+      <label>
+        Job title
+        <input required id="postTitle"
+               placeholder="Junior Web Developer">
+      </label>
+
+      <label>
+        Company name
+        <input required id="postCompany"
+               placeholder="Company name">
+      </label>
+
+      <label>
+        Location
+        <input required id="postLocation"
+               placeholder="Delhi or Remote">
+      </label>
+
+      <label>
+        Job type
+        <select id="postType">
+          <option>Full-time</option>
+          <option>Part-time</option>
+          <option>Internship</option>
+          <option>Contract</option>
+        </select>
+      </label>
+
+      <label>
+        Category
+        <select id="postCategory">
+          <option>Development</option>
+          <option>Design</option>
+          <option>Marketing</option>
+          <option>Data</option>
+          <option>Office</option>
+        </select>
+      </label>
+
+      <label>
+        Salary / stipend
+        <input id="postSalary"
+               placeholder="₹15,000–₹25,000 / month">
+      </label>
+
+      <label>
+        Short description
+        <textarea id="postDescription"
+                  placeholder="Describe the role"></textarea>
+      </label>
+
+      <button class="btn btn-primary" type="submit">
+        Publish demo job
+      </button>
+
+    </form>
+
+    <p class="notice">
+      Demo only: your listing is saved in this browser.
+    </p>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// DEFAULT JOB DATA
+
+const defaultJobs = [
+
+{
+id:1,
+title:"Junior Front-End Developer",
+company:"BrightWeb Studio",
+location:"Delhi",
+type:"Full-time",
+category:"Development",
+salary:"₹18,000–₹25,000 / month",
+description:"Work with HTML, CSS and JavaScript to build responsive web pages.",
+initial:"B"
+},
+
+{
+id:2,
+title:"Web Development Intern",
+company:"CodeNest Labs",
+location:"Remote",
+type:"Internship",
+category:"Development",
+salary:"₹8,000–₹12,000 / month",
+description:"Learn by helping the team build and test website features.",
+initial:"C"
+},
+
+{
+id:3,
+title:"Graphic Design Assistant",
+company:"PixelCraft",
+location:"Chandigarh",
+type:"Part-time",
+category:"Design",
+salary:"₹10,000–₹16,000 / month",
+description:"Assist with social media creatives and basic design tasks.",
+initial:"P"
+},
+
+{
+id:4,
+title:"Digital Marketing Trainee",
+company:"MarketSpark",
+location:"Gurugram",
+type:"Internship",
+category:"Marketing",
+salary:"₹7,000–₹10,000 / month",
+description:"Support content planning, campaign research and reporting.",
+initial:"M"
+},
+
+{
+id:5,
+title:"Excel Data Assistant",
+company:"NorthStar Services",
+location:"Delhi",
+type:"Full-time",
+category:"Office",
+salary:"₹15,000–₹20,000 / month",
+description:"Organise spreadsheets, maintain records and prepare reports.",
+initial:"N"
+},
+
+{
+id:6,
+title:"Junior Data Analyst",
+company:"InsightWorks",
+location:"Bengaluru",
+type:"Full-time",
+category:"Data",
+salary:"₹22,000–₹30,000 / month",
+description:"Help clean datasets and create simple reports and dashboards.",
+initial:"I"
+},
+
+{
+id:7,
+title:"Customer Support Associate",
+company:"ConnectOne",
+location:"Mumbai",
+type:"Contract",
+category:"Office",
+salary:"₹16,000–₹22,000 / month",
+description:"Help customers with product questions through chat and email.",
+initial:"C"
+},
+
+{
+id:8,
+title:"JavaScript Project Intern",
+company:"DevLaunch",
+location:"Remote",
+type:"Internship",
+category:"Development",
+salary:"₹9,000–₹14,000 / month",
+description:"Build small JavaScript features with guidance from developers.",
+initial:"D"
+}
+
+];
+
+// LOAD EXTRA JOBS FROM BROWSER STORAGE
+
+let extraJobs = [];
+
+try {
+  extraJobs = JSON.parse(
+    localStorage.getItem("lakshayExtraJobs") || "[]"
+  );
+} catch(e) {
+  extraJobs = [];
+}
+
+let jobs = [...extraJobs, ...defaultJobs];
+
+
+// DISPLAY JOBS
+
+function renderJobs() {
+
+  const keyword =
+    document.getElementById("filterKeyword").value
+    .toLowerCase().trim();
+
+  const location =
+    document.getElementById("filterLocation").value;
+
+  const type =
+    document.getElementById("filterType").value;
+
+  const category =
+    document.getElementById("filterCategory").value;
+
+  const filtered = jobs.filter(j =>
+
+    (j.title + " " + j.company + " " + j.description)
+    .toLowerCase().includes(keyword)
+
+    && (!location ||
+    j.location.toLowerCase() === location.toLowerCase())
+
+    && (!type || j.type === type)
+
+    && (!category || j.category === category)
+
+  );
+
+  const list = document.getElementById("jobList");
+
+  if (!filtered.length) {
+    list.innerHTML =
+      '<div class="empty">No matching jobs found. Try changing your search or filters.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(j => `
+
+    <article class="job-card">
+
+      <div class="job-top">
+
+        <div style="display:flex;gap:12px">
+
+          <div class="company-icon">
+            ${escapeHTML(j.initial || j.company.charAt(0).toUpperCase())}
+          </div>
+
+          <div>
+            <div class="job-title">${escapeHTML(j.title)}</div>
+            <div class="company">${escapeHTML(j.company)}</div>
+          </div>
+
+        </div>
+
+        <span class="tag">${escapeHTML(j.category)}</span>
+
+      </div>
+
+      <div class="tagrow">
+        <span class="tag">⌖ ${escapeHTML(j.location)}</span>
+        <span class="tag">${escapeHTML(j.type)}</span>
+      </div>
+
+      <p style="color:#64748b;font-size:14px">
+        ${escapeHTML(j.description)}
+      </p>
+
+      <div class="job-bottom">
+
+        <span class="salary">
+          ${escapeHTML(j.salary || "Salary not specified")}
+        </span>
+
+        <button class="btn btn-primary"
+                onclick="openApply(${Number(j.id)})">
+          Apply Now
+        </button>
+
+      </div>
+
+    </article>
+
+  `).join("");
+
+}
+
+
+// PROTECT DISPLAYED TEXT
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
+}
+
+
+// HERO SEARCH
+
+function searchFromHero() {
+
+  document.getElementById("filterKeyword").value =
+    document.getElementById("heroKeyword").value;
+
+  document.getElementById("filterLocation").value =
+    document.getElementById("heroLocation").value;
+
+  renderJobs();
+
+  document.getElementById("jobs").scrollIntoView();
+
+}
+
+
+// CATEGORY FILTER
+
+function selectCategory(category) {
+
+  document.getElementById("filterCategory").value = category;
+
+  document.getElementById("filterKeyword").value = "";
+  document.getElementById("filterLocation").value = "";
+  document.getElementById("filterType").value = "";
+
+  renderJobs();
+
+  document.getElementById("jobs").scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+
+// RESET FILTERS
+
+function resetFilters() {
+
+  [
+    "filterKeyword",
+    "filterLocation",
+    "filterType",
+    "filterCategory"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  renderJobs();
+
+}
+
+
+// APPLY MODAL
+
+function openApply(id) {
+
+  document.getElementById("applyJob").value = id;
+
+  document.getElementById("applyModal")
+    .classList.add("show");
+
+}
+
+
+// POST JOB MODAL
+
+function openPostModal() {
+
+  document.getElementById("postModal")
+    .classList.add("show");
+
+}
+
+
+// CLOSE MODAL
+
+function closeModal(id) {
+
+  document.getElementById(id).classList.remove("show");
+
+}
+
+
+function backdropClose(event,id) {
+
+  if(event.target.id === id) {
+    closeModal(id);
+  }
+
+}
+
+
+// TOAST MESSAGE
+
+function showToast(message) {
+
+  const t = document.getElementById("toast");
+
+  t.textContent = message;
+  t.classList.add("show");
+
+  setTimeout(() => {
+    t.classList.remove("show");
+  }, 3200);
+
+}
+
+
+// APPLY FORM SUBMISSION
+
+document.getElementById("applyForm")
+.addEventListener("submit", e => {
+
+  e.preventDefault();
+
+  closeModal("applyModal");
+
+  e.target.reset();
+
+  showToast(
+    "Demo application submitted! No data was sent."
+  );
+
+});
+
+
+// POST JOB FORM SUBMISSION
+
+document.getElementById("postForm")
+.addEventListener("submit", e => {
+
+  e.preventDefault();
+
+  const company =
+    document.getElementById("postCompany").value.trim();
+
+  const title =
+    document.getElementById("postTitle").value.trim();
+
+  const newJob = {
+
+    id:Date.now(),
+
+    title:title,
+
+    company:company,
+
+    location:
+      document.getElementById("postLocation").value.trim(),
+
+    type:
+      document.getElementById("postType").value,
+
+    category:
+      document.getElementById("postCategory").value,
+
+    salary:
+      document.getElementById("postSalary").value.trim()
+      || "Salary not specified",
+
+    description:
+      document.getElementById("postDescription").value.trim()
+      || "No description provided.",
+
+    initial:company.charAt(0).toUpperCase()
+
+  };
+
+  extraJobs.unshift(newJob);
+
+  jobs = [...extraJobs, ...defaultJobs];
+
+  try {
+
+    localStorage.setItem(
+      "lakshayExtraJobs",
+      JSON.stringify(extraJobs)
+    );
+
+  } catch(err) {}
+
+  e.target.reset();
+
+  closeModal("postModal");
+
+  resetFilters();
+
+  document.getElementById("jobs").scrollIntoView();
+
+  showToast("Your demo job listing has been published!");
+
+});
+
+
+// SHOW JOBS WHEN WEBSITE OPENS
+
+renderJobs();
+
+// DAY AND NIGHT MODE
+
+function applyTheme(theme) {
+
+    document.body.classList.toggle(
+        "dark-mode",
+        theme === "dark"
+    );
+
+    document.getElementById("themeToggle").innerHTML =
+        theme === "dark" ? "🌞 Day Mode" : "🌙 Night Mode";
+
+    localStorage.setItem("lakshayTheme", theme);
+}
+
+function toggleTheme() {
+
+    const isDark =
+        document.body.classList.contains("dark-mode");
+
+    applyTheme(isDark ? "light" : "dark");
+}
+
+// Load saved theme
+applyTheme(localStorage.getItem("lakshayTheme") || "light");
+
+</script>
+
+</body>
+</html>
